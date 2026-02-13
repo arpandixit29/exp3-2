@@ -1,25 +1,29 @@
-import logo from './logo.svg';
+import React from 'react';
+import ProductCard from './ProductCard';
 import './App.css';
 
-function App() {
+const App = () => {
+  // Data matching the screenshot
+  const products = [
+    { id: 1, title: 'Wireless Headphones', price: '$129.99', inStock: true },
+    { id: 2, title: 'Mechanical Keyboard', price: '$89.99', inStock: false },
+    { id: 3, title: 'Smart Watch', price: '$199.99', inStock: true },
+  ];
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app-container">
+      <div className="card-grid">
+        {products.map((product) => (
+          <ProductCard
+            key={product.id}
+            title={product.title}
+            price={product.price}
+            inStock={product.inStock}
+          />
+        ))}
+      </div>
     </div>
   );
-}
+};
 
 export default App;
